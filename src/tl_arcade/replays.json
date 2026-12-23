@@ -1,0 +1,18 @@
+{
+  "platformer": [
+    "right", "right", "right", "right", "right",
+    "jump-right", "right", "right", "right", "right", "right", "right",
+    "right",
+    "jump-right", "right", "right", "right", "right", "right", "wait",
+    "jump-right", "right", "right", "right", "right", "wait", "wait"
+  ],
+  "shooter": [
+    "fire", "left", "left", "left", "left", "left", "fire",
+    "right", "right", "right", "right", "right", "right", "right", "right", "right", "right", "fire",
+    "wait", "wait", "wait", "wait", "wait", "wait", "wait", "wait"
+  ],
+  "puzzle": [
+    {"key":"swap","x":1,"y":0,"u":1,"v":1},
+    {"key":"swap","x":0,"y":0,"u":0,"v":1}
+  ]
+}

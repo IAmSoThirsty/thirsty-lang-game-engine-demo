@@ -1,0 +1,909 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Entity and component records",
+    "contract": "Fixed scenes compose position and layered sprite components keyed by entity ID; renderer consumes that frame.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.REPLAY-EXACT",
+        "expected": "Repeated input yields the same component snapshot; entity IDs are unique.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "AABB, circle and mixed contacts",
+    "contract": "Native functions evaluate overlapping, touching and disjoint geometries with declared edge rules.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.GEOMETRY",
+        "expected": "Six fixed positive and negative AABB/circle/mixed assertions.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Gravity and deterministic tick",
+    "contract": "Discrete integer velocity, gravity, bounds, jump and platform landing occur in native code.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.PLATFORM",
+        "expected": "Win via two gaps and a thorn; walking into the first gap loses.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Scene management",
+    "contract": "Select three named scenes and restart from authored starting state.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.KEYBOARD-RENDER",
+        "expected": "A real terminal session advances then resets tick to zero.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Layered rendering, camera and animation",
+    "contract": "Native glyph frames follow ticks; host clips/crops and paints in layer order.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.KEYBOARD-RENDER",
+        "expected": "PTY displays the player's alternating glyph following a real key event.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Keyboard and mouse input",
+    "contract": "Interactive keyboard moves a scene; SGR terminal clicks perform local puzzle selection.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.MOUSE",
+        "expected": "Two PTY clicks perform the known first scoring swap.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Audio cue playback",
+    "contract": "Explicit audio grant enables only bounded generated samples through fixed ffplay adapter.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.AUDIO",
+        "expected": "WAV decodes; HAP-1 deny/allow receipts validate; SDL dummy local playback exits zero.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Platformer demo",
+    "contract": "Start on ground, negotiate two gaps and an obstacle, optionally collect the gem, reach flag.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.PLATFORM",
+        "expected": "Shipped replay wins at tick 26 with score 4; failure path loses.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Shooter demo",
+    "contract": "Move, fire and clear the descending attackers before they reach line seven.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.SHOOTER",
+        "expected": "Shipped replay wins at tick 22 with score 3; waiting loses.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Match-three demo",
+    "contract": "Adjacent match-making swaps score, clear, fall and refill deterministically.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.PUZZLE",
+        "expected": "Shipped replay reaches goal at score 6; nonadjacent/refused and no-match cases do not move the board.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Guarded native frame",
+    "contract": "Fixed TARL scope guards stdin/stdout; malformed and over-budget input and disallowed output fail closed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.GOVERNANCE-REFUSAL",
+        "expected": "Real changed TARL policy denies stdout with a verdict and zero bytes.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0012",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Bounded wire protocol",
+    "contract": "Guest checks shapes and host rejects malformed or oversized wire data.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.BOUNDS",
+        "expected": "Unknown moves, too many actions, duplicate keys and oversize input refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0013",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Public reusable ECS and object pooling",
+    "contract": "Generic extension hooks, user-registered systems, reusable object pooling and lifecycle APIs are not shipped.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.ECS-EXTENSIONS",
+        "expected": "This capability is not claimed until implemented and directly verified.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0014",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Pixel sprites and asset pipeline",
+    "contract": "PNG sprites, sprite-sheet imports, batching and graphical window/frame pacing are not implemented; reference draws layered glyphs.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.PIXEL-ATLAS",
+        "expected": "This capability is not claimed until implemented and directly verified.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0015",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "General physics tools",
+    "contract": "Springs, joints, masses and broadphase acceleration are not implemented; only discrete scene physics and the documented collision tests are verified.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.ADVANCED-PHYSICS",
+        "expected": "This capability is not claimed until implemented and directly verified.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0016",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Music mixer and positioning",
+    "contract": "An external track manager, pause/resume, spatial audio and concurrent sound mixing are not implemented; theme and generated cues use one local player.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.MIXER",
+        "expected": "This capability is not claimed until implemented and directly verified.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0017",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Additional platform claims",
+    "contract": "Only Linux ANSI PTY fixtures and SDL dummy playback were tested. No native Windows, macOS, physical audio, mobile or VR evidence.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.PLATFORM-GATES",
+        "expected": "This capability is not claimed until implemented and directly verified.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0018",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Original roadmap",
+    "contract": "3D, multiplayer, graphical editors, particles and lighting remain roadmap items; none are claimed as implemented.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.ROADMAP",
+        "expected": "This capability is not claimed until implemented and directly verified.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-GAMEENGINEDEMO-0019",
+    "repository": "IAmSoThirsty/thirsty-lang-game-engine-demo",
+    "owner": "Thirsty",
+    "title": "Distribution automation",
+    "contract": "Hosted CI and build/publish workflow were not run; evidence comes from pinned local CLI and clean Linux install.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "830cdbf5d9610a41a2e2f0c10bcaf5105a6022d4",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/arcade.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ARCADE.HOSTED-CI",
+        "expected": "This capability is not claimed until implemented and directly verified.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

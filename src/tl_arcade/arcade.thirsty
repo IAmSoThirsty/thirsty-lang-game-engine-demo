@@ -1,0 +1,293 @@
+module arcade: governed
+import "thirst::json" as json
+import "thirst::collections" as coll
+
+glass absolute(n) { thirsty (n < 0) { return 0 - n } return n }
+glass clamp(n,lo,hi) { return min(max(n,lo),hi) }
+
+glass box(a,b) {
+    return a.x < b.x + b.w and a.x + a.w > b.x and a.y < b.y + b.h and a.y + a.h > b.y
+}
+glass circle(a,b) {
+    drink dx = b.x - a.x
+    drink dy = b.y - a.y
+    drink r = a.r + b.r
+    return dx * dx + dy * dy <= r * r
+}
+
+glass box_disk(b,d) {
+    drink dx = d.x - clamp(d.x,b.x,b.x + b.w)
+    drink dy = d.y - clamp(d.y,b.y,b.y + b.h)
+    return dx * dx + dy * dy <= d.r * d.r
+}
+
+glass point(x,y,w,h) { return {"x":x,"y":y,"w":w,"h":h} }
+glass disk(x,y,r) { return {"x":x,"y":y,"r":r} }
+glass ecs(id,x,y,z,first,second) {
+    return {"id":id,"position":{"x":x,"y":y},"sprite":{"z":z,"frames":[first,second]}}
+}
+glass frame(game, tick, status, score, cue, camera, size, entities, state) {
+    return {"outcome":"ok","scene":game,"tick":tick,"status":status,"score":score,"cue":cue,
+            "camera":camera,"size":size,"entities":entities,"state":state}
+}
+glass denied(why) { return {"outcome":"deny","reason":why} }
+
+glass platform_floor(x) {
+    return x < 7 or (x >= 10 and x < 15) or x >= 18
+}
+glass direction(key) {
+    thirsty (key == "left" or key == "jump-left") { return -1 }
+    thirsty (key == "right" or key == "jump-right") { return 1 }
+    return 0
+}
+glass ground(x,y) { return y == 7 and platform_floor(x) }
+glass platform(actions) {
+    drink mut x = 1
+    drink mut y = 7
+    drink mut vy = 0
+    drink mut tick = 0
+    drink mut score = 0
+    drink mut collected = false
+    drink mut status = "playing"
+    drink mut sound = "quiet"
+    for a in actions {
+        thirsty (status == "playing") {
+            thirsty (a.key != "left" and a.key != "right" and a.key != "wait" and a.key != "jump" and a.key != "jump-left" and a.key != "jump-right") {
+                return denied("invalid_platform_action")
+            }
+            sound = "quiet"
+            tick = tick + 1
+            drink jump = a.key == "jump" or a.key == "jump-left" or a.key == "jump-right"
+            drink grounded = ground(x,y)
+            x = clamp(x + direction(a.key),0,27)
+            thirsty (grounded and jump) {
+                vy = -3
+                sound = "jump"
+            } hydrated thirsty (not grounded or not platform_floor(x)) {
+                vy = min(vy+1,3)
+            } hydrated { vy = 0 }
+            drink next_y = y + vy
+            thirsty (vy >= 0 and y <= 7 and next_y >= 7 and platform_floor(x)) {
+                y = 7
+                vy = 0
+            } hydrated { y = next_y }
+            drink player = point(x,y,1,1)
+            thirsty (not collected and box(player,point(13,7,1,1))) {
+                collected = true
+                score = score + 1
+                sound = "clear"
+            }
+            thirsty (y > 9 or box(player,point(21,7,1,1))) {
+                status = "lost"
+                sound = "loss"
+            } hydrated thirsty (box(player,point(25,4,1,4))) {
+                status = "won"
+                score = score + 3
+                sound = "win"
+            }
+        }
+    }
+    drink mut entities = []
+    refill (drink i = 0; i < 28; i = i + 1) {
+        thirsty (platform_floor(i)) { push(entities,ecs("ground-" + json.stringify(i),i,8,0,"#","#")) }
+    }
+    thirsty (not collected) { push(entities,ecs("gem",13,7,1,"*","+")) }
+    push(entities,ecs("thorn",21,7,1,"^","^"))
+    push(entities,ecs("goal",25,7,1,"F","f"))
+    push(entities,ecs("runner",x,y,2,"@","&"))
+    return frame("platformer",tick,status,score,sound,clamp(x-5,0,10),[18,10],entities,
+                {"x":x,"y":y,"vy":vy,"gem":collected})
+}
+
+glass ship_down(tick) {
+    thirsty (tick < 8) { return 1 }
+    thirsty (tick < 16) { return 2 }
+    thirsty (tick < 24) { return 3 }
+    thirsty (tick < 32) { return 4 }
+    thirsty (tick < 40) { return 5 }
+    thirsty (tick < 48) { return 6 }
+    return 7
+}
+glass shooter(actions) {
+    drink mut x = 8
+    drink mut tick = 0
+    drink mut score = 0
+    drink mut status = "playing"
+    drink mut sound = "quiet"
+    drink cols = [3,8,13]
+    drink mut lives = [true,true,true]
+    drink mut shots = []
+    for a in actions {
+        thirsty (status == "playing") {
+            thirsty (a.key != "left" and a.key != "right" and a.key != "wait" and a.key != "fire") {
+                return denied("invalid_shooter_action")
+            }
+            tick = tick + 1
+            sound = "quiet"
+            x = clamp(x + direction(a.key),0,17)
+            thirsty (a.key == "fire") {
+                push(shots,{"x":x,"y":8,"r":0,"born":tick})
+                sound = "fire"
+            }
+            drink mut remaining = []
+            for shot in shots {
+                drink next = {"x":shot.x,"y":shot.y-1,"r":0,"born":shot.born}
+                drink mut hit = false
+                refill (drink i = 0; i < 3; i = i + 1) {
+                    thirsty (not hit and lives[i] and circle(next,disk(cols[i],ship_down(tick),0))) {
+                        lives[i] = false
+                        hit = true
+                        score = score + 1
+                        sound = "clear"
+                    }
+                }
+                thirsty (not hit and next.y >= 0) { push(remaining,next) }
+            }
+            shots = remaining
+            thirsty (score == 3) {
+                status = "won"
+                sound = "win"
+            } hydrated thirsty (ship_down(tick) >= 7) {
+                status = "lost"
+                sound = "loss"
+            }
+        }
+    }
+    drink mut entities = []
+    refill (drink i = 0; i < 3; i = i + 1) {
+        thirsty (lives[i]) { push(entities,ecs("alien-" + json.stringify(i),cols[i],ship_down(tick),1,"W","w")) }
+    }
+    for shot in shots { push(entities,ecs("bolt-" + json.stringify(shot.born),shot.x,shot.y,2,"|",":")) }
+    push(entities,ecs("ship",x,8,2,"A","A"))
+    return frame("shooter",tick,status,score,sound,0,[18,10],entities,{"x":x,"active":lives})
+}
+
+glass index(x,y) { return y * 4 + x }
+glass matches(tiles) {
+    drink mut hits = [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]
+    refill (drink line = 0; line < 4; line = line + 1) {
+        refill (drink k = 0; k < 2; k = k + 1) {
+            drink h = index(k,line)
+            drink v = index(line,k)
+            thirsty (tiles[h] == tiles[h+1] and tiles[h] == tiles[h+2]) {
+                hits[h] = true
+                hits[h+1] = true
+                hits[h+2] = true
+            }
+            thirsty (tiles[v] == tiles[v+4] and tiles[v] == tiles[v+8]) {
+                hits[v] = true
+                hits[v+4] = true
+                hits[v+8] = true
+            }
+        }
+    }
+    return hits
+}
+glass count_hits(hits) {
+    drink mut hits_count = 0
+    for hit in hits { thirsty (hit) { hits_count = hits_count + 1 } }
+    return hits_count
+}
+glass refill_tiles(tiles,hits,seed) {
+    refill (drink col = 0; col < 4; col = col + 1) {
+        drink mut dst = 3
+        refill (drink row = 3; row >= 0; row = row - 1) {
+            drink pos = index(col,row)
+            thirsty (not hits[pos]) {
+                tiles[index(col,dst)] = tiles[pos]
+                dst = dst - 1
+            }
+        }
+        refill (drink newrow = dst; newrow >= 0; newrow = newrow - 1) {
+            tiles[index(col,newrow)] = (col + newrow * 2 + seed) % 3
+        }
+    }
+}
+glass puzzle(actions) {
+    drink mut tiles = [0,1,0,2, 2,0,1,2, 1,2,0,1, 2,1,2,0]
+    drink mut tick = 0
+    drink mut score = 0
+    drink mut status = "playing"
+    drink mut sound = "quiet"
+    drink mut notice = "ready"
+    for a in actions {
+        thirsty (status == "playing") {
+            thirsty (a.key != "swap" or a.x < 0 or a.x > 3 or a.y < 0 or a.y > 3 or a.u < 0 or a.u > 3 or a.v < 0 or a.v > 3) {
+                return denied("invalid_puzzle_action")
+            }
+            thirsty (absolute(a.x-a.u)+absolute(a.y-a.v) != 1) { return denied("nonadjacent_swap") }
+            drink origin = index(a.x,a.y)
+            drink to = index(a.u,a.v)
+            drink old_from = tiles[origin]
+            drink old_to = tiles[to]
+            tiles[origin] = old_to
+            tiles[to] = old_from
+            drink mut hits = matches(tiles)
+            drink mut n = count_hits(hits)
+            thirsty (n < 3) {
+                tiles[origin] = old_from
+                tiles[to] = old_to
+                sound = "quiet"
+                notice = "no_match"
+            } hydrated {
+                tick = tick + 1
+                sound = "clear"
+                notice = "matched"
+                drink mut chain_count = 0
+                refill (n >= 3 and score < 6 and chain_count < 4) {
+                    score = score + n
+                    refill_tiles(tiles,hits,tick+chain_count)
+                    hits = matches(tiles)
+                    n = count_hits(hits)
+                    chain_count = chain_count + 1
+                }
+                thirsty (score >= 6) {
+                    status = "won"
+                    sound = "win"
+                }
+            }
+        }
+    }
+    drink glyph = ["R","G","B"]
+    drink mut entities = []
+    refill (drink row = 0; row < 4; row = row + 1) {
+        refill (drink col = 0; col < 4; col = col + 1) {
+            drink g = glyph[tiles[index(col,row)]]
+            push(entities,ecs("tile-" + json.stringify(index(col,row)),col,row,1,g,g))
+        }
+    }
+    return frame("puzzle",tick,status,score,sound,0,[4,4],entities,{"tiles":tiles,"notice":notice})
+}
+
+glass valid_action(a) {
+    thirsty (coll.kind(a) != "dict" or not coll.has(a,"key")) { return false }
+    thirsty (coll.kind(a.key) != "string") { return false }
+    thirsty (a.key == "swap") {
+        thirsty (length(coll.keys(a)) != 5 or not coll.has(a,"x") or not coll.has(a,"y") or not coll.has(a,"u") or not coll.has(a,"v")) { return false }
+        return coll.kind(a.x) == "int" and coll.kind(a.y) == "int" and coll.kind(a.u) == "int" and coll.kind(a.v) == "int"
+    }
+    return length(coll.keys(a)) == 1
+}
+glass dispatch(req) {
+    thirsty (coll.kind(req) != "dict" or not coll.has(req,"scene")) { return denied("invalid_request") }
+    thirsty (req.scene == "geometry") {
+        thirsty (length(coll.keys(req)) != 1) { return denied("invalid_geometry_request") }
+        return {"outcome":"ok","aabb_overlap":box(point(0,0,10,10),point(5,5,10,10)),
+                "aabb_edge":box(point(0,0,10,10),point(10,0,10,10)),
+                "circle_touch":circle(disk(0,0,2),disk(3,4,3)),
+                "circle_apart":circle(disk(0,0,2),disk(3,5,3)),
+                "mixed_touch":box_disk(point(0,0,4,4),disk(5,5,2)),
+                "mixed_apart":box_disk(point(0,0,4,4),disk(6,6,2))}
+    }
+    thirsty (length(coll.keys(req)) != 2 or not coll.has(req,"actions") or coll.kind(req.actions) != "list" or length(req.actions) > 64) {
+        return denied("invalid_actions")
+    }
+    for a in req.actions { thirsty (not valid_action(a)) { return denied("invalid_action_shape") } }
+    thirsty (req.scene == "platformer") { return platform(req.actions) }
+    thirsty (req.scene == "shooter") { return shooter(req.actions) }
+    thirsty (req.scene == "puzzle") { return puzzle(req.actions) }
+    return denied("unknown_scene")
+}
+drink mut wire: String
+sip wire
+pour json.stringify(dispatch(json.parse(wire)))

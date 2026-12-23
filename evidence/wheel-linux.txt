@@ -1,0 +1,41 @@
+Run profile: linux-reference-wheel
+Host: Linux x86_64 / Python 3.12.16
+Candidate distribution: tl-arcade 0.1.0
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Integration checks:
+PASS PROD.ARCADE.GEOMETRY
+PASS PROD.ARCADE.PLATFORM
+PASS PROD.ARCADE.SHOOTER
+PASS PROD.ARCADE.PUZZLE
+PASS PROD.ARCADE.REPLAY-EXACT
+PASS PROD.ARCADE.BOUNDS
+PASS PROD.ARCADE.GOVERNANCE-REFUSAL
+PASS PROD.ARCADE.KEYBOARD-RENDER
+PASS PROD.ARCADE.MOUSE
+PASS PROD.ARCADE.AUDIO
+10/10 passed
+
+Selected frozen cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.LANG.PURE
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Verified file SHA-256:
+9bedbfde03630bfab56236d27903dbaf49358d927d5653ce003c932bd487945e  contracts/arcade.md
+c9a59b1cbda73034599130d672187403bbf5a8fd7e166aebc4ec9886a42faf89  contracts/host-adapter.schema.json
+d6df9ee7971dcabc6ad010f0d82b17a75d43439f74698c76204dbccb3205f3cf  fixtures/cases.json
+d7cf1e0fab72373494bb1870db057786da8e6b39a177aa8cb696f96766c15184  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_arcade/__init__.py
+a43fa931bb6a7550fb78d0e5b5f77ecc95f65dce66efec91c63596a317ed80ad  src/tl_arcade/arcade.tarl
+bff135dbfe16bdb88a8dd9f917197e97763c60ea6622b186f8a8c34e82d44c4f  src/tl_arcade/arcade.thirsty
+e71470d9192054f0b423a755c3008ed6fc9412a8e6c986b88c74751e9cf0e7e5  src/tl_arcade/cli.py
+bcda2aed2ecbe1c999952198ef4c23d1915f66022ccacb60dd80e36cbd41021b  src/tl_arcade/replays.json
+6301bd8516026b90cc62c0b70e11cbcb9c5487e184bac8e407a58de44cc843d5  tests/verify.py
+
+Scope: all three demos replayed to their win condition; Linux ANSI PTY keyboard and mouse verified.
+Audio: ffplay with SDL dummy output; no physical audio device, Windows or GUI host was verified.

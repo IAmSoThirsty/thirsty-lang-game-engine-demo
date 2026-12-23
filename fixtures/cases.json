@@ -1,0 +1,8 @@
+{
+  "geometry": {"aabb_overlap":true,"aabb_edge":false,"circle_touch":true,"circle_apart":false,"mixed_touch":true,"mixed_apart":false},
+  "winning": {
+    "platformer":{"tick":26,"score":4},
+    "shooter":{"tick":22,"score":3},
+    "puzzle":{"tick":2,"score":6}
+  }
+}
